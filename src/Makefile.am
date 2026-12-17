@@ -1,11 +1,13 @@
 bin_PROGRAMS = neo
 AM_CXXFLAGS =\
     -DNCURSES_WIDECHAR\
-    -std=c++11
+    -std=c++20
 neo_SOURCES = \
+    prefs.h \
     droplet.h \
     cloud.h \
     neo.h \
+    prefs.cpp \
     cloud.cpp \
     droplet.cpp \
     neo.cpp
