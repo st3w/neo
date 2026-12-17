@@ -22,14 +22,11 @@
 
 #include <cstdlib>
 #include <filesystem>
+#include <getopt.h>
 
 namespace fs = std::filesystem;
 
 fs::path get_prefs_path() {
-    if (const char* xdg_config = std::getenv("XDG_CONFIG_HOME")) {
-        if (*xdg_config != '\0') {
-            return fs::path(xdg_config) / "neo" / "prefs";
-        }
-    }
-    return fs::path(getenv("HOME")) / ".config" / "neo" / "prefs";
+    return fs::path(getenv("HOME")) / ".neo";
 }
+
