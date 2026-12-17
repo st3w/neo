@@ -7,7 +7,15 @@ neo_SOURCES = \
     droplet.h \
     cloud.h \
     neo.h \
+    cleanup.h \
+    color.h \
+    help.h \
+    options.h \
     prefs.cpp \
     cloud.cpp \
     droplet.cpp \
-    neo.cpp
+    neo.cpp \
+    cleanup.cpp \
+    color.cpp \
+    help.cpp \
+    options.cpp

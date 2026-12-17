@@ -18,6 +18,7 @@
 */
 
 #include "cloud.h"
+#include "cleanup.h"
 
 #include <cassert>
 #include <cstring>

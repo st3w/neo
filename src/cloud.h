@@ -24,6 +24,7 @@
 
 #include "droplet.h"
 #include "neo.h"
+#include "color.h"
 
 #include <random>
 #include <vector>

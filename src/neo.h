@@ -78,17 +78,6 @@ enum class ColorMode {
  *              Structs               *
  *************************************/
 
-struct ColorContent {
-    ColorContent() = default;
-    explicit ColorContent(short col) : color(col) {}
-    ColorContent(short col, short red, short green, short blue) :
-        color(col), r(red), g(green), b(blue) {}
-
-    short color = 0;
-    short r = 0x7FFF;
-    short g = 0x7FFF;
-    short b = 0x7FFF;
-};
 
 /**************************************
  *             Functions              *
