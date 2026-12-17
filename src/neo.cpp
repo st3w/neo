@@ -507,7 +507,7 @@ vector<wchar_t> ParseUserChars(char* argStr) {
 
     return output;
 }
-void ProcessArg(int opt, char* arg, Cloud* pCloud, double* targetFPS, bool* profiling, char* appname) {
+void ProcessArg(int opt, Cloud* pCloud, double* targetFPS, bool* profiling, char* appname) {
     switch (opt) {
     case LongOpts::CHARSET: {
         if (strcasecmp(optarg, "ascii") == 0) {
@@ -760,7 +760,7 @@ void ParseArgs(int argc, char* argv[], Cloud* pCloud, double* targetFPS, bool* p
     int opt;
 
     while ((opt = getopt_long(argc, argv, optstring, long_options, nullptr)) != -1) {
-        ProcessArg(opt, optarg, pCloud, targetFPS, profiling, argv[0]);
+        ProcessArg(opt, pCloud, targetFPS, profiling, argv[0]);
         // switch (opt) {
         // case LongOpts::CHARSET: {
         //     if (strcasecmp(optarg, "ascii") == 0) {
