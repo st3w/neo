@@ -80,18 +80,17 @@ std::optional<fs::path> expand_home(const std::string& path) {
 
         }
     } else {
-        std::string expanded_path = path;
+        expanded_path = path;
     }
-
     std::error_code ec;
     fs::path result_path = fs::canonical(expanded_path, ec);
     if (ec) return std::nullopt;
     return result_path;
 }
 
-Neo::ArgMap ParsePrefsFile() {
+Neo::ArgMap ParsePrefsFile(std::optional<std::filesystem::path> configPath) {
     Neo::ArgMap prefs;
-    const fs::path path = get_prefs_path();
+    const fs::path path = configPath.value_or(get_prefs_path());
 
     if (!fs::exists(path)) return {};
 

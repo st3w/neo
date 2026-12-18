@@ -286,8 +286,17 @@ int main(int argc, char* argv[]) {
     ColorMode colorMode = ColorMode::INVALID;
 
     Neo::ArgMap args = ParseArgs(argc, argv);
-    // TODO: override prefs file location here
-    Neo::ArgMap prefs = ParsePrefsFile();
+    Neo::ArgMap prefs;
+    if (auto configfile = args.extract(LongOpts::CONFIGFILE)) {
+        std::filesystem::path configPath = expand_home(configfile.mapped()).value_or({});
+        if (configPath.empty()) {
+            Die("Invalid config file path\n");
+        } 
+        prefs = ParsePrefsFile(configPath);
+
+    } else {
+        prefs = ParsePrefsFile();
+    }  
 
     // Merge file preferences into command-line arguments, arguments win
     args.merge(prefs);

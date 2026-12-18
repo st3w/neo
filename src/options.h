@@ -38,6 +38,7 @@ enum LongOpts {
     MAXDPC,
     NOGLITCH,
     SHORTPCT,
+    CONFIGFILE,
 };
 
 static constexpr option long_options[] = {
@@ -48,6 +49,7 @@ static constexpr option long_options[] = {
     { "color",       required_argument, nullptr, 'c' },
     { "colorfile",   required_argument, nullptr, 'C' },
     { "colormode",   required_argument, nullptr, LongOpts::COLORMODE },
+    { "configfile",  required_argument, nullptr, LongOpts::CONFIGFILE },
     { "defaultbg",   no_argument,       nullptr, 'D' },
     { "density",     required_argument, nullptr, 'd' },
     { "fps",         required_argument, nullptr, 'f' },
