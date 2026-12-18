@@ -23,11 +23,10 @@
 #define PREFSFILE_H
 
 #include <filesystem>
-#include <string>
-#include <unordered_map>
+#include "options.h"
 
 std::filesystem::path get_prefs_path();
-std::unordered_map<int, std::string> ParsePrefsFile();
+Neo::ArgMap ParsePrefsFile();
 
 
 #endif // PREFSFILE_H

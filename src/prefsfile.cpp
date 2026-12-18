@@ -42,10 +42,9 @@ constexpr std::string_view trim(std::string_view str) noexcept {
     return str.substr(start, end - start + 1);
 }
 
-std::unordered_map<int, std::string> ParsePrefsFile() {
-    std::unordered_map<int, std::string> prefs;
+Neo::ArgMap ParsePrefsFile() {
+    Neo::ArgMap prefs;
     const fs::path path = get_prefs_path();
-    int opt;
 
     if (!fs::exists(path)) return {};
 
@@ -71,15 +70,7 @@ std::unordered_map<int, std::string> ParsePrefsFile() {
         for (option opt : long_options) {
             if (!opt.name) break;
             if (key == opt.name) {
-                // if (early) {
-                //     if (opt.val != LongOpts::COLORMODE) {
-                //         break;
-                //     }
-                // } else {
-                //     if (opt.val == LongOpts::COLORMODE) {
-                //         break;
-                //     }
-                // }
+
                 static_cast<void>(prefs.insert_or_assign(opt.val, std::string(value)));
                 break;
             }

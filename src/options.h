@@ -24,8 +24,12 @@
 #ifndef OPTIONS_H
 #define OPTIONS_H
 #include <getopt.h>
+#include <unordered_map>
 #include "cloud.h"
 
+namespace Neo {
+    using ArgMap = std::unordered_map<int, std::string>;
+}
 
 enum LongOpts {
     CHARS = CHAR_MAX + 1,
@@ -68,9 +72,8 @@ static constexpr option long_options[] = {
 static constexpr char optstring[] = "A:ab:C:c:Dd:Ff:G:g:hl:M:m:pr:sS:V";
 extern bool screensaver;
 
-// void ProcessArg(int opt, Cloud* pCloud, double* targetFPS, bool* profiling, char* appname);
 void ParseArgsEarly(int argc, char* argv[], ColorMode* pUsrColorMode);
-std::unordered_map<int, std::string> ParseArgs(int argc, char* argv[]);
+Neo::ArgMap ParseArgs(int argc, char* argv[]);
 // void ParseArgs(int argc, char* argv[], Cloud* pCloud, double* targetFPS, bool* profiling);
 void ProcessArg(int opt, char* optarg, Cloud* pCloud, double* targetFPS, bool* profiling, char* appname);
 void ProcessColorMode(char* optarg, ColorMode* pUsrColorMode);

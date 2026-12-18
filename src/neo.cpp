@@ -285,9 +285,9 @@ int main(int argc, char* argv[]) {
     ColorMode usrColorMode = ColorMode::INVALID;
     ColorMode colorMode = ColorMode::INVALID;
 
-    std::unordered_map<int, std::string> args = ParseArgs(argc, argv);
+    Neo::ArgMap args = ParseArgs(argc, argv);
     // TODO: override prefs file location here
-    std::unordered_map<int, std::string> prefs = ParsePrefsFile();
+    Neo::ArgMap prefs = ParsePrefsFile();
 
     // Merge file preferences into command-line arguments, arguments win
     args.merge(prefs);

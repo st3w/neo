@@ -316,29 +316,16 @@ void ParseArgsEarly(int argc, char* argv[], ColorMode* pUsrColorMode) {
             continue;
 
         ProcessColorMode(optarg, pUsrColorMode);
-        // const long int mode = strtol(optarg, nullptr, 10);
-        // if (mode == 0) {
-        //     *pUsrColorMode = ColorMode::MONO;
-        // } else if (mode == 16) {
-        //     *pUsrColorMode = ColorMode::COLOR16;
-        // } else if (mode == 32) {
-        //     *pUsrColorMode = ColorMode::TRUECOLOR;
-        // } else if (mode == 256) {
-        //     *pUsrColorMode = ColorMode::COLOR256;
-        // } else {
-        //     Die("--colormode must be one of 0, 16, 32, or 256\n");
-        // }
     }
 }
 
-std::unordered_map<int, std::string> ParseArgs(int argc, char* argv[]) {
-    std::unordered_map<int, std::string> args;
+Neo::ArgMap ParseArgs(int argc, char* argv[]) {
+    Neo::ArgMap args;
     optind = 1;
     int opt;
 
     while ((opt = getopt_long(argc, argv, optstring, long_options, nullptr)) != -1) {
         args.insert_or_assign(opt, std::string(optarg));
-        // ProcessArg(opt, optarg, pCloud, targetFPS, profiling, argv[0]);
     }
     return args;
 }
