@@ -24,6 +24,11 @@
 #include <fstream>
 #include <string_view>
 #include <vector>
+#include <optional>
+#include <string>
+#include <cerrno>
+#include <unistd.h>
+#include <pwd.h>
 #include "options.h"
 #include "cloud.h"
 
@@ -40,6 +45,48 @@ constexpr std::string_view trim(std::string_view str) noexcept {
 
     const auto end = str.find_last_not_of(whitespace);
     return str.substr(start, end - start + 1);
+}
+
+std::optional<fs::path> expand_home(const std::string& path) {
+    if (path.empty()) return std::nullopt;
+    std::string expanded_path;
+
+    if (path[0] == '~') {
+        if (path.size() > 1 && path[1] == '/') {
+            expanded_path = std::string(getenv("HOME")) + path.substr(1);
+        } else {
+            const auto slash_pos = path.find('/', 1);
+            const std::string user = path.substr(1, slash_pos - 1);
+
+            long bufsize = sysconf(_SC_GETPW_R_SIZE_MAX);
+            if (bufsize == -1) {
+                bufsize = 16384;
+            }
+            
+            std::vector<char> buffer(bufsize);
+            struct passwd pwd{};
+            struct passwd* result = nullptr;
+            int err = 0;
+
+            while ((err = getpwnam_r(user.c_str(), &pwd, buffer.data(), buffer.size(), &result)) == ERANGE) {
+                buffer.resize(buffer.size() * 2);
+            }
+
+            if (err != 0 || result == nullptr) {
+                return std::nullopt; 
+            }
+
+            expanded_path = std::string(pwd.pw_dir) + path.substr(slash_pos);
+
+        }
+    } else {
+        std::string expanded_path = path;
+    }
+
+    std::error_code ec;
+    fs::path result_path = fs::canonical(expanded_path, ec);
+    if (ec) return std::nullopt;
+    return result_path;
 }
 
 Neo::ArgMap ParsePrefsFile() {
