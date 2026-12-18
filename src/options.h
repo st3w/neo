@@ -71,5 +71,6 @@ extern bool screensaver;
 // void ProcessArg(int opt, Cloud* pCloud, double* targetFPS, bool* profiling, char* appname);
 void ParseArgsEarly(int argc, char* argv[], ColorMode* pUsrColorMode);
 void ParseArgs(int argc, char* argv[], Cloud* pCloud, double* targetFPS, bool* profiling);
-
+void ProcessArg(int opt, char* optarg, Cloud* pCloud, double* targetFPS, bool* profiling, char* appname);
+void ProcessColorMode(char* optarg, ColorMode* pUsrColorMode);
 #endif // OPTIONS_H

@@ -18,7 +18,7 @@
 */
 
 #include "cleanup.h"
-#include "prefs.h"
+#include "prefsfile.h"
 #include "options.h"
 #include "neo.h"
 #include "droplet.h"
@@ -282,10 +282,12 @@ void MainLoop(Cloud& cloud, double targetFPS) {
 }
 
 int main(int argc, char* argv[]) {
-
     ColorMode usrColorMode = ColorMode::INVALID;
     ColorMode colorMode = ColorMode::INVALID;
 
+    for (const std::pair<const int, std::string>& pair : ParsePrefsFile(true)) {
+        ProcessColorMode(const_cast<char*>(pair.second.c_str()), &usrColorMode);
+    }
     ParseArgsEarly(argc, argv, &usrColorMode);
 
     // Determine whether to use UTF-8 or ASCII based on the locale
@@ -300,6 +302,9 @@ int main(int argc, char* argv[]) {
     double targetFPS = 60.0;
     bool profiling = false;
     Cloud cloud(colorMode, ascii);
+    for (const std::pair<const int, std::string>& pair : ParsePrefsFile(false)) {
+        ProcessArg(pair.first, const_cast<char*>(pair.second.c_str()), &cloud, &targetFPS, &profiling, argv[0]);
+    }
     ParseArgs(argc, argv, &cloud, &targetFPS, &profiling);
     cloud.InitChars();
     cloud.Reset();

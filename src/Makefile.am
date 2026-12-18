@@ -3,7 +3,7 @@ AM_CXXFLAGS =\
     -DNCURSES_WIDECHAR\
     -std=c++20
 neo_SOURCES = \
-    prefs.h \
+    prefsfile.h \
     droplet.h \
     cloud.h \
     neo.h \
@@ -11,7 +11,7 @@ neo_SOURCES = \
     color.h \
     help.h \
     options.h \
-    prefs.cpp \
+    prefsfile.cpp \
     cloud.cpp \
     droplet.cpp \
     neo.cpp \

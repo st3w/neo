@@ -44,7 +44,7 @@ vector<wchar_t> ParseUserChars(char* argStr) {
     return output;
 }
 
-void ProcessArg(int opt, Cloud* pCloud, double* targetFPS, bool* profiling, char* appname) {
+void ProcessArg(int opt, char* optarg, Cloud* pCloud, double* targetFPS, bool* profiling, char* appname) {
     switch (opt) {
     case LongOpts::CHARSET: {
         if (strcasecmp(optarg, "ascii") == 0) {
@@ -293,14 +293,8 @@ void ProcessArg(int opt, Cloud* pCloud, double* targetFPS, bool* profiling, char
     }
 }
 
-// Parse arguments before ncurses is initialized
-void ParseArgsEarly(int argc, char* argv[], ColorMode* pUsrColorMode) {
-    int opt;
-    while ((opt = getopt_long(argc, argv, optstring, long_options, nullptr)) != -1) {
-        if (opt != LongOpts::COLORMODE)
-            continue;
-
-        const long int mode = strtol(optarg, nullptr, 10);
+void ProcessColorMode(char* optarg, ColorMode* pUsrColorMode) {
+    const long int mode = strtol(optarg, nullptr, 10);
         if (mode == 0) {
             *pUsrColorMode = ColorMode::MONO;
         } else if (mode == 16) {
@@ -312,6 +306,28 @@ void ParseArgsEarly(int argc, char* argv[], ColorMode* pUsrColorMode) {
         } else {
             Die("--colormode must be one of 0, 16, 32, or 256\n");
         }
+}
+
+// Parse arguments before ncurses is initialized
+void ParseArgsEarly(int argc, char* argv[], ColorMode* pUsrColorMode) {
+    int opt;
+    while ((opt = getopt_long(argc, argv, optstring, long_options, nullptr)) != -1) {
+        if (opt != LongOpts::COLORMODE)
+            continue;
+
+        ProcessColorMode(optarg, pUsrColorMode);
+        // const long int mode = strtol(optarg, nullptr, 10);
+        // if (mode == 0) {
+        //     *pUsrColorMode = ColorMode::MONO;
+        // } else if (mode == 16) {
+        //     *pUsrColorMode = ColorMode::COLOR16;
+        // } else if (mode == 32) {
+        //     *pUsrColorMode = ColorMode::TRUECOLOR;
+        // } else if (mode == 256) {
+        //     *pUsrColorMode = ColorMode::COLOR256;
+        // } else {
+        //     Die("--colormode must be one of 0, 16, 32, or 256\n");
+        // }
     }
 }
 
@@ -320,6 +336,6 @@ void ParseArgs(int argc, char* argv[], Cloud* pCloud, double* targetFPS, bool* p
     int opt;
 
     while ((opt = getopt_long(argc, argv, optstring, long_options, nullptr)) != -1) {
-        ProcessArg(opt, pCloud, targetFPS, profiling, argv[0]);
+        ProcessArg(opt, optarg, pCloud, targetFPS, profiling, argv[0]);
     }
 }

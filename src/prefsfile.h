@@ -19,11 +19,15 @@
 
 #pragma once
 
-#ifndef PREFS_H
-#define PREFS_H
+#ifndef PREFSFILE_H
+#define PREFSFILE_H
 
 #include <filesystem>
+#include <string>
+#include <unordered_map>
 
 std::filesystem::path get_prefs_path();
+std::unordered_map<int, std::string> ParsePrefsFile(bool early);
 
-#endif // PREFS_H
+
+#endif // PREFSFILE_H
