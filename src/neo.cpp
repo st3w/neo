@@ -285,12 +285,17 @@ int main(int argc, char* argv[]) {
     ColorMode usrColorMode = ColorMode::INVALID;
     ColorMode colorMode = ColorMode::INVALID;
 
-    for (const std::pair<const int, std::string>& pair : ParsePrefsFile(true)) {
-        ProcessColorMode(const_cast<char*>(pair.second.c_str()), &usrColorMode);
-    }
-    ParseArgsEarly(argc, argv, &usrColorMode);
+    std::unordered_map<int, std::string> args = ParseArgs(argc, argv);
+    // TODO: override prefs file location here
+    std::unordered_map<int, std::string> prefs = ParsePrefsFile();
 
-    // Determine whether to use UTF-8 or ASCII based on the locale
+    // Merge file preferences into command-line arguments, arguments win
+    args.merge(prefs);
+
+    if (auto cmopt = args.extract(LongOpts::COLORMODE)) {
+        ProcessColorMode(const_cast<char*>(cmopt.mapped().c_str()), &usrColorMode);
+    }
+
     bool ascii = true;
     char* loc = setlocale(LC_ALL, "");
     if (loc && strcasestr(loc, "UTF") != nullptr)
@@ -302,10 +307,11 @@ int main(int argc, char* argv[]) {
     double targetFPS = 60.0;
     bool profiling = false;
     Cloud cloud(colorMode, ascii);
-    for (const std::pair<const int, std::string>& pair : ParsePrefsFile(false)) {
-        ProcessArg(pair.first, const_cast<char*>(pair.second.c_str()), &cloud, &targetFPS, &profiling, argv[0]);
+
+    for (const auto& [opt, value] : args) {
+        ProcessArg(opt, const_cast<char*>(value.c_str()), &cloud, &targetFPS, &profiling, argv[0]);
     }
-    ParseArgs(argc, argv, &cloud, &targetFPS, &profiling);
+
     cloud.InitChars();
     cloud.Reset();
 

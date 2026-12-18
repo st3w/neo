@@ -331,11 +331,14 @@ void ParseArgsEarly(int argc, char* argv[], ColorMode* pUsrColorMode) {
     }
 }
 
-void ParseArgs(int argc, char* argv[], Cloud* pCloud, double* targetFPS, bool* profiling) {
+std::unordered_map<int, std::string> ParseArgs(int argc, char* argv[]) {
+    std::unordered_map<int, std::string> args;
     optind = 1;
     int opt;
 
     while ((opt = getopt_long(argc, argv, optstring, long_options, nullptr)) != -1) {
-        ProcessArg(opt, optarg, pCloud, targetFPS, profiling, argv[0]);
+        args.insert_or_assign(opt, std::string(optarg));
+        // ProcessArg(opt, optarg, pCloud, targetFPS, profiling, argv[0]);
     }
+    return args;
 }

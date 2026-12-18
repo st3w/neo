@@ -27,7 +27,7 @@
 #include <unordered_map>
 
 std::filesystem::path get_prefs_path();
-std::unordered_map<int, std::string> ParsePrefsFile(bool early);
+std::unordered_map<int, std::string> ParsePrefsFile();
 
 
 #endif // PREFSFILE_H
