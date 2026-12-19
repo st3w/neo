@@ -25,6 +25,7 @@
 #define OPTIONS_H
 
 #include <getopt.h>
+#include <climits>
 
 #include <unordered_map>
 
