@@ -33,6 +33,7 @@
 #include "droplet.h"
 #include "options.h"
 #include "prefsfile.h"
+#include "help.h"
 
 #ifdef __APPLE__
 #define _XOPEN_SOURCE_EXTENDED 1
@@ -287,10 +288,22 @@ int main(int argc, char *argv[]) {
     ColorMode usrColorMode = ColorMode::INVALID;
     ColorMode colorMode = ColorMode::INVALID;
 
-    // Parse command-line arguments and configuration file preferences
+    // Parse command-line arguments
     Neo::ArgMap args = ParseArgs(argc, argv);
-    Neo::ArgMap prefs;
 
+    // Handle help and version options and get out
+    if (auto configfile = args.extract('h')) {
+        PrintHelp(false, argv[0]);
+        exit(0);
+    }
+
+    if (auto configfile = args.extract('V')) {
+        PrintVersion();
+        exit(0);
+    }
+
+    // Parse config file, if present
+    Neo::ArgMap prefs;
     // Check if a config file was specified in the command-line arguments
     if (auto configfile = args.extract(LongOpts::CONFIGFILE)) {
         std::filesystem::path configPath =
