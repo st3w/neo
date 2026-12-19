@@ -23,6 +23,8 @@
 #include "color.h"
 
 #include <cstdlib>
+#include <climits>
+#include <cstring>
 
 #include "cleanup.h"
 
