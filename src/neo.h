@@ -2,6 +2,7 @@
     neo.h
 
     Copyright (C) 2021 Stewart Reive
+    Copyright (C) 2026 Adam Schumacher
 
     neo is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -21,8 +22,6 @@
 
 #ifndef NEO_H
 #define NEO_H
-
-#include <climits>
 
 /**************************************
  *               Enums                *
@@ -49,7 +48,7 @@ enum class Charset : unsigned {
 
 enum class Color : unsigned {
     USER,
-    GREEN, // Modeled after the Neo/Cypher scene
+    GREEN,  // Modeled after the Neo/Cypher scene
     GREEN2, // from the Matrix Reloaded opening crawl
     GREEN3, // salt to taste, yellow-green
     YELLOW,
@@ -67,9 +66,9 @@ enum class Color : unsigned {
 };
 
 enum class ColorMode {
-    MONO, // no color
-    COLOR16, // 16 colors
-    COLOR256, // 256 colors
+    MONO,      // no color
+    COLOR16,   // 16 colors
+    COLOR256,  // 256 colors
     TRUECOLOR, // 32-bit color
     INVALID
 };
@@ -78,25 +77,8 @@ enum class ColorMode {
  *              Structs               *
  *************************************/
 
-struct ColorContent {
-    ColorContent() = default;
-    explicit ColorContent(short col) : color(col) {}
-    ColorContent(short col, short red, short green, short blue) :
-        color(col), r(red), g(green), b(blue) {}
-
-    short color = 0;
-    short r = 0x7FFF;
-    short g = 0x7FFF;
-    short b = 0x7FFF;
-};
-
 /**************************************
  *             Functions              *
  *************************************/
-
-void Cleanup();
-
-// Print a message to stderr and exit neo with RETVAL=1
-void Die(const char* fmtStr, ...);
 
 #endif

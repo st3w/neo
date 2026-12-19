@@ -4,11 +4,19 @@
 neo is a program written in C++ that uses the ncursesw library to control
 the terminal. It is built using autotools.
 
-The code is split mostly into three files:
+The core code is split mostly into four files:
 
-neo.cpp - Handles the main loop, command-line options, and initializing ncurses.
+neo.cpp - Handles the main loop, options, and initializing ncurses.
 cloud.cpp - Implements the Cloud class, which manages all the Droplets.
 droplet.cpp - Implements the Droplet class, which moves/draws the characters.
+cleanup.cpp - Implements functions to gracefully shutdown ncurses.
+
+Options and command-line arguments are handled in three more files:
+
+options.cpp - Parses command-line arguments and implements the corresponding
+    settings in the main Cloud instance or global state as appropriate.
+prefsfile.cpp - Loads default settings from ~/.neo or a user-specified file
+help.cpp - Prints help and version information
 
 The application's main loop creates a single Cloud object that manages all
 the Droplets. Each Droplet is responsible for moving and drawing a vertical

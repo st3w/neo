@@ -47,6 +47,29 @@ These will not:
 --S 16
 .RE
 .RE
+.PP
+In addition, \fBneo\fR will attempt to read configuration options from a file
+located at \fI{$HOME}/.neo\fR. Command line arguments supercede options in the
+configuration file. Lines are in the format \fBoptionname\fR=\fIvalue\fR for
+options that take a value, and \fBoptionname\fR for options that do not. Lines
+beginning with \fB#\fR are comments and are ignored.
+.RS
+.PP
+For example:
+.RS
+.PP
+# This is an example config file
+.br
+color=vaporwave
+.br
+async
+.br
+speed=10
+.RE
+.RE
+.PP
+You can load a different configuration file with the \fB--configfile\fR command
+line argument.
 .TP
 \fB\-a\fR, \fB\-\-async\fR
 Makes each column of characters scroll at an independent speed. Each column's
@@ -411,10 +434,14 @@ Example 4: Uses \fB\-\-chars\fR to draw Unicode dominoes
 .RE
 .SH "AUTHORS"
 Written by Stewart Reive
+.br
+Config file support by Adam Schumacher
 .SH "REPORTING BUGS"
 Create an issue on GitHub: https://github.com/st3w/neo
 .SH "COPYRIGHT"
 Copyright \[co] 2021-2022 Stewart Reive
+.br
+Copyright \[co] 2026 Adam Schumacher
 .PP
 License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
 This is free software: you are free to change and redistribute it.

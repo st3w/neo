@@ -33,7 +33,7 @@ The following packages are required to build and run **neo**:
 - *libncurses-dev*: **neo** uses the ncursesw library to control the terminal
 - *autoconf*: **neo** is built using autotools (NOT NEEDED if using an official release tarball)
 
-Ensure that your C++ compiler supports C++11 and that your autoconf version is at least 2.61. g++ and clang++ both work for compilation.
+Ensure that your C++ compiler supports C++20 and that your autoconf version is at least 2.61. g++ and clang++ both work for compilation.
 
 If you want to see Unicode characters, you must use a font that supports the characters you are trying to display. Your OS must have the font, and your terminal must use it. Your locale should have Unicode support (usually UTF-8). Check your $LANG environment variable.
 
@@ -149,6 +149,25 @@ man neo
 **Q:** **neo** just shows simple ASCII characters. How can I make it show Unicode characters?
 
 **A:** **neo** detects if your locale supports Unicode. Typically, your $LANG environment variable should have "UTF" somewhere if it does (e.g. "en_US.UTF-8"). You can use commands such as localectl to change these settings. You can force **neo** to attempt to use Unicode by setting a custom charset (e.g. --charset=extended), but this still may not work due to other OS and terminal settings.
+
+###
+**Q:** I have my favourite set of options to make **neo** look just the way I
+like it. How can I make it launch that way every time?
+
+**A:** Create a file at ~/.neo with each option (using the long names) on its
+own line. **neo** reads this file at startup. Command-line arguments still
+supersede config file options. Use the --configfile to load a different file
+for multiple presets.
+
+Example:
+```
+# ~/.neo
+# This is a comment
+
+color=vaporwave
+async
+speed=10
+```
 
 ## Bugs
 
