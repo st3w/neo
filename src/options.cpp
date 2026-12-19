@@ -335,7 +335,7 @@ Neo::ArgMap ParseArgs(int argc, char *argv[]) {
 
     while ((opt = getopt_long(argc, argv, optstring, long_options, nullptr)) !=
            -1) {
-        args.insert_or_assign(opt, std::string(optarg));
+        args.insert_or_assign(opt, (optarg == nullptr) ? std::string() : std::string(optarg)  );
     }
     return args;
 }
