@@ -150,6 +150,15 @@ man neo
 
 **A:** **neo** detects if your locale supports Unicode. Typically, your $LANG environment variable should have "UTF" somewhere if it does (e.g. "en_US.UTF-8"). You can use commands such as localectl to change these settings. You can force **neo** to attempt to use Unicode by setting a custom charset (e.g. --charset=extended), but this still may not work due to other OS and terminal settings.
 
+###
+**Q:** I have my favourite set of options to make **neo** look just the way I
+like it. How can I make it launch that way every time?
+
+**A:** Create a file at ~/.neo with each option (using the long names) on its
+own line. **neo** reads this file at startup. Command-line arguments still
+supersede config file options. Use the --configfile to load a different file
+for multiple presets.
+
 ## Bugs
 
 File a GitHub issue. Crashes and build failures will be prioritized. Minor bugs, documentation errors, etc should hopefully get triaged and fixed... eventually.
