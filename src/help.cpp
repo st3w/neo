@@ -68,6 +68,9 @@ void PrintHelp(bool bErr, const char *appName) {
     fprintf(
         f,
         "      --shortpct=NUM     set the percentage of shortened droplets\n");
+    fprintf(
+        f,
+        "      --configfile=FILE  specify an alternate configuration file\n");
     fprintf(f, "\n");
     fprintf(f, "See the manual page for more info: man neo\n");
     exit(bErr ? 1 : 0);
