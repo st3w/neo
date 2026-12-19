@@ -22,6 +22,8 @@
 
 #include "color.h"
 
+#include <cstdlib>
+
 #include "cleanup.h"
 
 #ifdef HAVE_NCURSESW_H
