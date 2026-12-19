@@ -307,7 +307,7 @@ int main(int argc, char *argv[]) {
     // Check if a config file was specified in the command-line arguments
     if (auto configfile = args.extract(LongOpts::CONFIGFILE)) {
         std::filesystem::path configPath =
-            expand_home(configfile.mapped()).value_or({});
+            expand_home(configfile.mapped()).value_or(std::filesystem::path{});
         if (configPath.empty()) {
             Die("Invalid config file path\n");
         }

@@ -20,6 +20,8 @@
 
 #include "options.h"
 
+#include <strings.h>
+
 #include "cleanup.h"
 #include "color.h"
 #include "help.h"
