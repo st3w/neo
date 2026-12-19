@@ -2,6 +2,7 @@
     neo.h
 
     Copyright (C) 2021 Stewart Reive
+    Copyright (C) 2026 Adam Schumacher
 
     neo is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -21,8 +22,6 @@
 
 #ifndef NEO_H
 #define NEO_H
-
-#include <climits>
 
 /**************************************
  *               Enums                *
@@ -82,10 +81,5 @@ enum class ColorMode {
 /**************************************
  *             Functions              *
  *************************************/
-
-void Cleanup();
-
-// Print a message to stderr and exit neo with RETVAL=1
-void Die(const char* fmtStr, ...);
 
 #endif

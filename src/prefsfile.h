@@ -25,6 +25,7 @@
 #include <filesystem>
 
 #include <optional>
+
 #include "options.h"
 
 std::filesystem::path get_prefs_path();

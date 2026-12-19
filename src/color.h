@@ -26,6 +26,7 @@
 #define COLOR_H
 
 #include <vector>
+
 using std::vector;
 
 struct ColorContent {

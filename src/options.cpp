@@ -19,6 +19,8 @@
 */
 
 #include "options.h"
+
+#include "cleanup.h"
 #include "color.h"
 #include "help.h"
 

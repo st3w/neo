@@ -21,6 +21,7 @@
 // Long form options that have no short equivalent
 
 #include "color.h"
+
 #include "cleanup.h"
 
 #ifdef HAVE_NCURSESW_H

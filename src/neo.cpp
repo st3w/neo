@@ -18,12 +18,7 @@
     along with neo. If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include "cleanup.h"
-#include "prefsfile.h"
-#include "options.h"
 #include "neo.h"
-#include "droplet.h"
-#include "cloud.h"
 
 #include <getopt.h>
 #include <locale.h>
@@ -32,6 +27,12 @@
 #include <random>
 #include <thread>
 #include <utility>
+
+#include "cleanup.h"
+#include "prefsfile.h"
+#include "options.h"
+#include "droplet.h"
+#include "cloud.h"
 
 #ifdef __APPLE__
     #define _XOPEN_SOURCE_EXTENDED 1

@@ -18,10 +18,11 @@
 */
 
 #include "cloud.h"
-#include "cleanup.h"
 
 #include <cassert>
 #include <cstring>
+
+#include "cleanup.h"
 
 Charset operator&(Charset lhs, Charset rhs) {
     return static_cast<Charset>(

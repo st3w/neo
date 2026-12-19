@@ -18,6 +18,7 @@
 */
 
 #include "droplet.h"
+
 #include "cloud.h"
 
 Droplet::Droplet() {

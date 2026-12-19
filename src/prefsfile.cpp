@@ -19,6 +19,8 @@
 
 #include "prefsfile.h"
 
+#include <unistd.h>
+#include <pwd.h>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -27,8 +29,7 @@
 #include <optional>
 #include <string>
 #include <cerrno>
-#include <unistd.h>
-#include <pwd.h>
+
 #include "options.h"
 #include "cloud.h"
 

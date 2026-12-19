@@ -22,12 +22,12 @@
 #ifndef CLOUD_H
 #define CLOUD_H
 
+#include <random>
+#include <vector>
+
 #include "droplet.h"
 #include "neo.h"
 #include "color.h"
-
-#include <random>
-#include <vector>
 
 #ifdef __APPLE__
     #define _XOPEN_SOURCE_EXTENDED 1

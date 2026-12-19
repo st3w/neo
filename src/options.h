@@ -23,8 +23,11 @@
 
 #ifndef OPTIONS_H
 #define OPTIONS_H
+
 #include <getopt.h>
+
 #include <unordered_map>
+
 #include "cloud.h"
 
 namespace Neo {

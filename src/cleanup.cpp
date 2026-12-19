@@ -18,10 +18,11 @@
     along with neo. If not, see <http://www.gnu.org/licenses/>.
 */
 
+#include "cleanup.h"
+
 #include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
-#include "cleanup.h"
 
 #ifdef HAVE_NCURSESW_H
     #include <ncursesw/ncurses.h>
