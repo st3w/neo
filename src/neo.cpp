@@ -2,6 +2,7 @@
     neo.cpp - The main program logic for neo
 
     Copyright (C) 2021 Stewart Reive
+    Copyright (C) 2026 Adam Schumacher
 
     neo is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -26,9 +27,6 @@
 
 #include <getopt.h>
 #include <locale.h>
-#include <cassert>
-#include <climits>
-#include <cstdarg>
 #include <cstdio>
 #include <cstring>
 #include <random>
@@ -285,6 +283,7 @@ int main(int argc, char* argv[]) {
     ColorMode usrColorMode = ColorMode::INVALID;
     ColorMode colorMode = ColorMode::INVALID;
 
+    // 
     Neo::ArgMap args = ParseArgs(argc, argv);
     Neo::ArgMap prefs;
     if (auto configfile = args.extract(LongOpts::CONFIGFILE)) {
