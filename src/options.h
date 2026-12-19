@@ -31,7 +31,7 @@
 #include "cloud.h"
 
 namespace Neo {
-    using ArgMap = std::unordered_map<int, std::string>;
+using ArgMap = std::unordered_map<int, std::string>;
 }
 
 enum LongOpts {
@@ -45,40 +45,40 @@ enum LongOpts {
 };
 
 static constexpr option long_options[] = {
-    { "async",       no_argument,       nullptr, 'a' },
-    { "bold",        required_argument, nullptr, 'b' },
-    { "chars",       required_argument, nullptr, LongOpts::CHARS },
-    { "charset",     required_argument, nullptr, LongOpts::CHARSET },
-    { "color",       required_argument, nullptr, 'c' },
-    { "colorfile",   required_argument, nullptr, 'C' },
-    { "colormode",   required_argument, nullptr, LongOpts::COLORMODE },
-    { "configfile",  required_argument, nullptr, LongOpts::CONFIGFILE },
-    { "defaultbg",   no_argument,       nullptr, 'D' },
-    { "density",     required_argument, nullptr, 'd' },
-    { "fps",         required_argument, nullptr, 'f' },
-    { "fullwidth",   no_argument,       nullptr, 'F' },
-    { "glitchms",    required_argument, nullptr, 'g' },
-    { "glitchpct",   required_argument, nullptr, 'G' },
-    { "help",        no_argument,       nullptr, 'h' },
-    { "lingerms",    required_argument, nullptr, 'l' },
-    { "maxdpc",      required_argument, nullptr, LongOpts::MAXDPC },
-    { "message",     required_argument, nullptr, 'm' },
-    { "noglitch",    no_argument,       nullptr, LongOpts::NOGLITCH },
-    { "screensaver", no_argument,       nullptr, 's' },
-    { "shadingmode", required_argument, nullptr, 'M' },
-    { "profile",     no_argument,       nullptr, 'p' },
-    { "rippct",      required_argument, nullptr, 'r' },
-    { "shortpct",    required_argument, nullptr, LongOpts::SHORTPCT },
-    { "speed",       required_argument, nullptr, 'S' },
-    { "version",     no_argument,       nullptr, 'V' },
-    { nullptr,       no_argument,       nullptr, 0 }
-};
+    {"async", no_argument, nullptr, 'a'},
+    {"bold", required_argument, nullptr, 'b'},
+    {"chars", required_argument, nullptr, LongOpts::CHARS},
+    {"charset", required_argument, nullptr, LongOpts::CHARSET},
+    {"color", required_argument, nullptr, 'c'},
+    {"colorfile", required_argument, nullptr, 'C'},
+    {"colormode", required_argument, nullptr, LongOpts::COLORMODE},
+    {"configfile", required_argument, nullptr, LongOpts::CONFIGFILE},
+    {"defaultbg", no_argument, nullptr, 'D'},
+    {"density", required_argument, nullptr, 'd'},
+    {"fps", required_argument, nullptr, 'f'},
+    {"fullwidth", no_argument, nullptr, 'F'},
+    {"glitchms", required_argument, nullptr, 'g'},
+    {"glitchpct", required_argument, nullptr, 'G'},
+    {"help", no_argument, nullptr, 'h'},
+    {"lingerms", required_argument, nullptr, 'l'},
+    {"maxdpc", required_argument, nullptr, LongOpts::MAXDPC},
+    {"message", required_argument, nullptr, 'm'},
+    {"noglitch", no_argument, nullptr, LongOpts::NOGLITCH},
+    {"screensaver", no_argument, nullptr, 's'},
+    {"shadingmode", required_argument, nullptr, 'M'},
+    {"profile", no_argument, nullptr, 'p'},
+    {"rippct", required_argument, nullptr, 'r'},
+    {"shortpct", required_argument, nullptr, LongOpts::SHORTPCT},
+    {"speed", required_argument, nullptr, 'S'},
+    {"version", no_argument, nullptr, 'V'},
+    {nullptr, no_argument, nullptr, 0}};
 
 static constexpr char optstring[] = "A:ab:C:c:Dd:Ff:G:g:hl:M:m:pr:sS:V";
 extern bool screensaver;
 
-void ParseArgsEarly(int argc, char* argv[], ColorMode* pUsrColorMode);
-Neo::ArgMap ParseArgs(int argc, char* argv[]);
-void ProcessArg(int opt, char* optarg, Cloud* pCloud, double* targetFPS, bool* profiling, char* appname);
-void ProcessColorMode(char* optarg, ColorMode* pUsrColorMode);
+void ParseArgsEarly(int argc, char *argv[], ColorMode *pUsrColorMode);
+Neo::ArgMap ParseArgs(int argc, char *argv[]);
+void ProcessArg(int opt, char *optarg, Cloud *pCloud, double *targetFPS,
+                bool *profiling, char *appname);
+void ProcessColorMode(char *optarg, ColorMode *pUsrColorMode);
 #endif // OPTIONS_H

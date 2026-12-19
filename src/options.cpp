@@ -26,9 +26,9 @@
 
 bool screensaver = false;
 
-vector<wchar_t> ParseUserChars(char* argStr) {
+vector<wchar_t> ParseUserChars(char *argStr) {
     vector<wchar_t> output;
-    char* nextStr;
+    char *nextStr;
     int index = 1;
     wchar_t uniChar;
 
@@ -47,7 +47,8 @@ vector<wchar_t> ParseUserChars(char* argStr) {
     return output;
 }
 
-void ProcessArg(int opt, char* optarg, Cloud* pCloud, double* targetFPS, bool* profiling, char* appname) {
+void ProcessArg(int opt, char *optarg, Cloud *pCloud, double *targetFPS,
+                bool *profiling, char *appname) {
     switch (opt) {
     case LongOpts::CHARSET: {
         if (strcasecmp(optarg, "ascii") == 0) {
@@ -57,16 +58,16 @@ void ProcessArg(int opt, char* optarg, Cloud* pCloud, double* targetFPS, bool* p
         } else if (strcasecmp(optarg, "english") == 0) {
             pCloud->SetCharset(Charset::ENGLISH_LETTERS);
         } else if (strcasecmp(optarg, "digits") == 0 ||
-                    strcasecmp(optarg, "dec") == 0 ||
-                    strcasecmp(optarg, "decimal") == 0) {
+                   strcasecmp(optarg, "dec") == 0 ||
+                   strcasecmp(optarg, "decimal") == 0) {
             pCloud->SetCharset(Charset::ENGLISH_DIGITS);
         } else if (strcasecmp(optarg, "punc") == 0) {
             pCloud->SetCharset(Charset::ENGLISH_PUNCTUATION);
         } else if (strcasecmp(optarg, "bin") == 0 ||
-                    strcasecmp(optarg, "binary") == 0) {
+                   strcasecmp(optarg, "binary") == 0) {
             pCloud->SetCharset(Charset::BINARY);
         } else if (strcasecmp(optarg, "hex") == 0 ||
-                    strcasecmp(optarg, "hexadecimal") == 0) {
+                   strcasecmp(optarg, "hexadecimal") == 0) {
             pCloud->SetCharset(Charset::HEX);
         } else if (strcasecmp(optarg, "katakana") == 0) {
             pCloud->SetCharset(Charset::KATAKANA);
@@ -169,17 +170,19 @@ void ProcessArg(int opt, char* optarg, Cloud* pCloud, double* targetFPS, bool* p
         break;
     }
     case 'g': {
-        char* nextStr;
+        char *nextStr;
         const long int low_ms = strtol(optarg, &nextStr, 10);
-        if (!nextStr || *nextStr == '\0' || *(nextStr+1) == '\0')
+        if (!nextStr || *nextStr == '\0' || *(nextStr + 1) == '\0')
             Die("Invalid -g/--glitchms option\n");
 
         nextStr++;
         const long int high_ms = strtol(nextStr, nullptr, 10);
-        if (low_ms <= 0 || high_ms <= 0 || low_ms > high_ms || high_ms > 0xFFFFU)
+        if (low_ms <= 0 || high_ms <= 0 || low_ms > high_ms ||
+            high_ms > 0xFFFFU)
             Die("Invalid -g/--glitchms option\n");
 
-        pCloud->SetGlitchTimes(static_cast<uint16_t>(low_ms), static_cast<uint16_t>(high_ms));
+        pCloud->SetGlitchTimes(static_cast<uint16_t>(low_ms),
+                               static_cast<uint16_t>(high_ms));
         break;
     }
     case 'G': {
@@ -195,17 +198,19 @@ void ProcessArg(int opt, char* optarg, Cloud* pCloud, double* targetFPS, bool* p
         PrintHelp(false, appname);
         break;
     case 'l': {
-        char* nextStr;
+        char *nextStr;
         const long int low_ms = strtol(optarg, &nextStr, 10);
-        if (!nextStr || *nextStr == '\0' || *(nextStr+1) == '\0')
+        if (!nextStr || *nextStr == '\0' || *(nextStr + 1) == '\0')
             Die("Invalid -l/--lingerms option\n");
 
         nextStr++;
         const long int high_ms = strtol(nextStr, nullptr, 10);
-        if (low_ms <= 0 || high_ms <= 0 || low_ms > high_ms || high_ms > 0xFFFFU)
+        if (low_ms <= 0 || high_ms <= 0 || low_ms > high_ms ||
+            high_ms > 0xFFFFU)
             Die("Invalid -l/--lingerms option\n");
 
-        pCloud->SetLingerTimes(static_cast<uint16_t>(low_ms), static_cast<uint16_t>(high_ms));
+        pCloud->SetLingerTimes(static_cast<uint16_t>(low_ms),
+                               static_cast<uint16_t>(high_ms));
 
         break;
     }
@@ -256,7 +261,7 @@ void ProcessArg(int opt, char* optarg, Cloud* pCloud, double* targetFPS, bool* p
             Die("--chars: odd number of unicode chars given (must be even)\n");
 
         for (size_t chIdx = 0; chIdx < numChars; chIdx += 2) {
-            pCloud->AddChars(uniChars[chIdx], uniChars[chIdx+1]);
+            pCloud->AddChars(uniChars[chIdx], uniChars[chIdx + 1]);
         }
         break;
     }
@@ -296,25 +301,26 @@ void ProcessArg(int opt, char* optarg, Cloud* pCloud, double* targetFPS, bool* p
     }
 }
 
-void ProcessColorMode(char* optarg, ColorMode* pUsrColorMode) {
+void ProcessColorMode(char *optarg, ColorMode *pUsrColorMode) {
     const long int mode = strtol(optarg, nullptr, 10);
-        if (mode == 0) {
-            *pUsrColorMode = ColorMode::MONO;
-        } else if (mode == 16) {
-            *pUsrColorMode = ColorMode::COLOR16;
-        } else if (mode == 32) {
-            *pUsrColorMode = ColorMode::TRUECOLOR;
-        } else if (mode == 256) {
-            *pUsrColorMode = ColorMode::COLOR256;
-        } else {
-            Die("--colormode must be one of 0, 16, 32, or 256\n");
-        }
+    if (mode == 0) {
+        *pUsrColorMode = ColorMode::MONO;
+    } else if (mode == 16) {
+        *pUsrColorMode = ColorMode::COLOR16;
+    } else if (mode == 32) {
+        *pUsrColorMode = ColorMode::TRUECOLOR;
+    } else if (mode == 256) {
+        *pUsrColorMode = ColorMode::COLOR256;
+    } else {
+        Die("--colormode must be one of 0, 16, 32, or 256\n");
+    }
 }
 
 // Parse arguments before ncurses is initialized
-void ParseArgsEarly(int argc, char* argv[], ColorMode* pUsrColorMode) {
+void ParseArgsEarly(int argc, char *argv[], ColorMode *pUsrColorMode) {
     int opt;
-    while ((opt = getopt_long(argc, argv, optstring, long_options, nullptr)) != -1) {
+    while ((opt = getopt_long(argc, argv, optstring, long_options, nullptr)) !=
+           -1) {
         if (opt != LongOpts::COLORMODE)
             continue;
 
@@ -322,12 +328,13 @@ void ParseArgsEarly(int argc, char* argv[], ColorMode* pUsrColorMode) {
     }
 }
 
-Neo::ArgMap ParseArgs(int argc, char* argv[]) {
+Neo::ArgMap ParseArgs(int argc, char *argv[]) {
     Neo::ArgMap args;
     optind = 1;
     int opt;
 
-    while ((opt = getopt_long(argc, argv, optstring, long_options, nullptr)) != -1) {
+    while ((opt = getopt_long(argc, argv, optstring, long_options, nullptr)) !=
+           -1) {
         args.insert_or_assign(opt, std::string(optarg));
     }
     return args;

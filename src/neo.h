@@ -48,7 +48,7 @@ enum class Charset : unsigned {
 
 enum class Color : unsigned {
     USER,
-    GREEN, // Modeled after the Neo/Cypher scene
+    GREEN,  // Modeled after the Neo/Cypher scene
     GREEN2, // from the Matrix Reloaded opening crawl
     GREEN3, // salt to taste, yellow-green
     YELLOW,
@@ -66,9 +66,9 @@ enum class Color : unsigned {
 };
 
 enum class ColorMode {
-    MONO, // no color
-    COLOR16, // 16 colors
-    COLOR256, // 256 colors
+    MONO,      // no color
+    COLOR16,   // 16 colors
+    COLOR256,  // 256 colors
     TRUECOLOR, // 32-bit color
     INVALID
 };
@@ -76,7 +76,6 @@ enum class ColorMode {
 /**************************************
  *              Structs               *
  *************************************/
-
 
 /**************************************
  *             Functions              *

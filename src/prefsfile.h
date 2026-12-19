@@ -3,9 +3,9 @@
 
     Copyright (C) 2026 Adam Schumacher
 
-    These contributions to neo are free software: you can redistribute it 
-    and/or modify it under the terms of the GNU General Public License as 
-    published by the Free Software Foundation, either version 3 of the 
+    These contributions to neo are free software: you can redistribute it
+    and/or modify it under the terms of the GNU General Public License as
+    published by the Free Software Foundation, either version 3 of the
     License, or (at your option) any later version.
 
     neo is distributed in the hope that it will be useful,
@@ -29,7 +29,8 @@
 #include "options.h"
 
 std::filesystem::path get_prefs_path();
-Neo::ArgMap ParsePrefsFile(std::optional<std::filesystem::path> configPath = std::nullopt);
-std::optional<std::filesystem::path> expand_home(const std::string& path);
+Neo::ArgMap
+ParsePrefsFile(std::optional<std::filesystem::path> configPath = std::nullopt);
+std::optional<std::filesystem::path> expand_home(const std::string &path);
 
 #endif // PREFSFILE_H

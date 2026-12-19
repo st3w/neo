@@ -23,7 +23,7 @@
 #ifndef HELP_H
 #define HELP_H
 
-void PrintHelp(bool bErr, const char* appName);
+void PrintHelp(bool bErr, const char *appName);
 void PrintVersion();
 
 #endif // HELP_H

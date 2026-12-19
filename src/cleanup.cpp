@@ -33,7 +33,7 @@
 using namespace std;
 
 bool cursesInit = false;
-    
+
 void Cleanup() {
     if (cursesInit) {
         endwin();
@@ -41,7 +41,7 @@ void Cleanup() {
     cursesInit = false;
 }
 
-void Die(const char* fmtStr, ...) {
+void Die(const char *fmtStr, ...) {
     Cleanup();
     va_list vargs;
     va_start(vargs, fmtStr);

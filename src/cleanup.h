@@ -28,6 +28,6 @@ extern bool cursesInit;
 void Cleanup();
 
 // Print a message to stderr and exit neo with RETVAL=1
-void Die(const char* fmtStr, ...);
+void Die(const char *fmtStr, ...);
 
 #endif // CLEANUP_H
