@@ -83,6 +83,7 @@ void PrintVersion() {
     printf("Built on %s\n", __DATE__);
     printf(
         "Copyright (C) 2021 Stewart Reive\n"
+        "Copyright (C) 2026 Adam Schumacher\n"
         "License GPLv3+: GNU GPL version 3 or later "
         "<https://gnu.org/licenses/gpl.html>.\n"
         "This is free software: you are free to change and redistribute it.\n"
