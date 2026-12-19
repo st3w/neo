@@ -159,6 +159,16 @@ own line. **neo** reads this file at startup. Command-line arguments still
 supersede config file options. Use the --configfile to load a different file
 for multiple presets.
 
+Example:
+```
+# ~/.neo
+# This is a comment
+
+color=vaporwave
+async
+speed=10
+```
+
 ## Bugs
 
 File a GitHub issue. Crashes and build failures will be prioritized. Minor bugs, documentation errors, etc should hopefully get triaged and fixed... eventually.
