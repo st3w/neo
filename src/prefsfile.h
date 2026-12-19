@@ -28,9 +28,12 @@
 
 #include "options.h"
 
+/**************************************
+ *             Functions              *
+ *************************************/
+
 std::filesystem::path get_prefs_path();
-Neo::ArgMap
-ParsePrefsFile(std::optional<std::filesystem::path> configPath = std::nullopt);
+Neo::ArgMap ParsePrefsFile(std::optional<std::filesystem::path> configPath = std::nullopt);
 std::optional<std::filesystem::path> expand_home(const std::string &path);
 
 #endif // PREFSFILE_H

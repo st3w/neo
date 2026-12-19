@@ -35,13 +35,13 @@
 #include "prefsfile.h"
 
 #ifdef __APPLE__
-    #define _XOPEN_SOURCE_EXTENDED 1
+#define _XOPEN_SOURCE_EXTENDED 1
 #endif
 
 #ifdef HAVE_NCURSESW_H
-    #include <ncursesw/ncurses.h>
+#include <ncursesw/ncurses.h>
 #else
-    #include <ncurses.h>
+#include <ncurses.h>
 #endif
 
 using namespace std;
@@ -287,24 +287,26 @@ int main(int argc, char *argv[]) {
     ColorMode usrColorMode = ColorMode::INVALID;
     ColorMode colorMode = ColorMode::INVALID;
 
-    //
+    // Parse command-line arguments and configuration file preferences
     Neo::ArgMap args = ParseArgs(argc, argv);
     Neo::ArgMap prefs;
+
+    // Check if a config file was specified in the command-line arguments
     if (auto configfile = args.extract(LongOpts::CONFIGFILE)) {
         std::filesystem::path configPath =
             expand_home(configfile.mapped()).value_or({});
         if (configPath.empty()) {
             Die("Invalid config file path\n");
         }
-        prefs = ParsePrefsFile(configPath);
-
-    } else {
+        prefs = ParsePrefsFile(configPath); 
+    } else { // No config file specified, try default ~/.neo
         prefs = ParsePrefsFile();
     }
 
     // Merge file preferences into command-line arguments, arguments win
     args.merge(prefs);
 
+    // Process color mode before initializing ncurses
     if (auto cmopt = args.extract(LongOpts::COLORMODE)) {
         ProcessColorMode(const_cast<char *>(cmopt.mapped().c_str()),
                          &usrColorMode);
@@ -322,6 +324,8 @@ int main(int argc, char *argv[]) {
     bool profiling = false;
     Cloud cloud(colorMode, ascii);
 
+
+    // Process remaining merged arguments/settings
     for (const auto &[opt, value] : args) {
         ProcessArg(opt, const_cast<char *>(value.c_str()), &cloud, &targetFPS,
                    &profiling, argv[0]);

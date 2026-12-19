@@ -31,8 +31,12 @@
 #include "cloud.h"
 
 namespace Neo {
-using ArgMap = std::unordered_map<int, std::string>;
+    using ArgMap = std::unordered_map<int, std::string>;
 }
+
+/**************************************
+ *               Enums                *
+ *************************************/
 
 enum LongOpts {
     CHARS = CHAR_MAX + 1,
@@ -43,6 +47,10 @@ enum LongOpts {
     SHORTPCT,
     CONFIGFILE,
 };
+
+/**************************************
+ *             Constants             *
+ *************************************/
 
 static constexpr option long_options[] = {
     {"async", no_argument, nullptr, 'a'},
@@ -74,11 +82,21 @@ static constexpr option long_options[] = {
     {nullptr, no_argument, nullptr, 0}};
 
 static constexpr char optstring[] = "A:ab:C:c:Dd:Ff:G:g:hl:M:m:pr:sS:V";
+
+/**************************************
+ *         External Variables         *
+ *************************************/
+
 extern bool screensaver;
+
+/**************************************
+ *             Functions              *
+ *************************************/
 
 void ParseArgsEarly(int argc, char *argv[], ColorMode *pUsrColorMode);
 Neo::ArgMap ParseArgs(int argc, char *argv[]);
 void ProcessArg(int opt, char *optarg, Cloud *pCloud, double *targetFPS,
                 bool *profiling, char *appname);
 void ProcessColorMode(char *optarg, ColorMode *pUsrColorMode);
+
 #endif // OPTIONS_H

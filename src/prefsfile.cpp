@@ -35,8 +35,11 @@
 
 namespace fs = std::filesystem;
 
+// Default preferences file path (~/.neo)
 fs::path get_prefs_path() { return fs::path(getenv("HOME")) / ".neo"; }
 
+
+// Trim leading and trailing whitespace from a string view
 constexpr std::string_view trim(std::string_view str) noexcept {
     constexpr std::string_view whitespace = " \t\n\r\f\v";
     const auto start = str.find_first_not_of(whitespace);
@@ -47,6 +50,8 @@ constexpr std::string_view trim(std::string_view str) noexcept {
     return str.substr(start, end - start + 1);
 }
 
+// We can't always assume that the shell will expand ~ notation,
+// so we handle it ourselves if the supplied path starts with ~
 std::optional<fs::path> expand_home(const std::string &path) {
     if (path.empty())
         return std::nullopt;
@@ -90,6 +95,7 @@ std::optional<fs::path> expand_home(const std::string &path) {
     return result_path;
 }
 
+// Parse the preferences file and return a map of options
 Neo::ArgMap ParsePrefsFile(std::optional<std::filesystem::path> configPath) {
     Neo::ArgMap prefs;
     const fs::path path = configPath.value_or(get_prefs_path());
@@ -109,7 +115,6 @@ Neo::ArgMap ParsePrefsFile(std::optional<std::filesystem::path> configPath) {
         if (line_view.empty() || line_view[0] == '#')
             continue;
 
-        // Parse key=value pairs here
         const auto pos = line_view.find('=');
         if (pos == std::string::npos) {
             key = trim(line_view);

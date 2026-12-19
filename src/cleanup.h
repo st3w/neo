@@ -23,7 +23,15 @@
 #ifndef CLEANUP_H
 #define CLEANUP_H
 
+/**************************************
+ *         External Variables         *
+ *************************************/
+
 extern bool cursesInit;
+
+/**************************************
+ *             Functions              *
+ *************************************/
 
 void Cleanup();
 
