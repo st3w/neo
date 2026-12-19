@@ -7,7 +7,7 @@ The following packages are required to build and run neo:
 - build-essential: make and g++ are used for building
 - libncurses-dev: neo uses ncursesw to control the terminal
 
-Ensure that your C++ compiler supports C++11 and that your autoconf
+Ensure that your C++ compiler supports C++20 and that your autoconf
 version is at least 2.61. g++ and clang++ should both work for
 compilation.
 

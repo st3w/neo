@@ -33,7 +33,7 @@ The following packages are required to build and run **neo**:
 - *libncurses-dev*: **neo** uses the ncursesw library to control the terminal
 - *autoconf*: **neo** is built using autotools (NOT NEEDED if using an official release tarball)
 
-Ensure that your C++ compiler supports C++11 and that your autoconf version is at least 2.61. g++ and clang++ both work for compilation.
+Ensure that your C++ compiler supports C++20 and that your autoconf version is at least 2.61. g++ and clang++ both work for compilation.
 
 If you want to see Unicode characters, you must use a font that supports the characters you are trying to display. Your OS must have the font, and your terminal must use it. Your locale should have Unicode support (usually UTF-8). Check your $LANG environment variable.
 
