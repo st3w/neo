@@ -193,10 +193,6 @@ void ProcessArg(int opt, char *optarg, Cloud *pCloud, double *targetFPS,
         pCloud->SetGlitchPct(gpct / 100.0f);
         break;
     }
-    case 'h':
-        Cleanup();
-        PrintHelp(false, appname);
-        break;
     case 'l': {
         char *nextStr;
         const long int low_ms = strtol(optarg, &nextStr, 10);
@@ -250,10 +246,6 @@ void ProcessArg(int opt, char *optarg, Cloud *pCloud, double *targetFPS,
     }
     case 't':
         break; // handled by ParseArgsEarly()
-    case 'V':
-        Cleanup();
-        PrintVersion();
-        break;
     case LongOpts::CHARS: {
         vector<wchar_t> uniChars = ParseUserChars(optarg);
         const size_t numChars = uniChars.size();
